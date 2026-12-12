@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rambiz Solutions — data research, spreadsheets and small web tools</title>
+<meta name="description" content="Small, verifiable deliverables: cleaned spreadsheets, structured research and browser tools. Every value checked against its source.">
+<style>
+:root {
+  --bg: #0f1115; --panel: #161a22; --line: #232a36;
+  --text: #e6e9ef; --muted: #9aa4b2; --accent: #7c9cff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 48px 22px 72px; }
+header h1 { font-size: 34px; margin: 0 0 8px; letter-spacing: -0.02em; }
+header p.lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; max-width: 640px; }
+.badge { display: inline-block; font-size: 12px; color: var(--accent); border: 1px solid var(--line);
+         border-radius: 999px; padding: 4px 10px; margin-bottom: 18px; }
+h2 { font-size: 20px; margin: 40px 0 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+a.card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+         padding: 14px 16px; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+a.card:hover { border-color: var(--accent); transform: translateY(-1px); }
+a.card strong { display: block; font-size: 15px; margin-bottom: 4px; }
+a.card span { color: var(--muted); font-size: 13.5px; }
+.cta { margin-top: 40px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.cta p { margin: 0 0 14px; color: var(--muted); }
+a.button { display: inline-block; background: var(--accent); color: #0b0d12; font-weight: 600;
+           text-decoration: none; padding: 10px 16px; border-radius: 8px; }
+a.button.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); margin-left: 8px; }
+footer { margin-top: 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="badge">Independent · remote</div>
+    <h1>Data research, spreadsheets and small web tools</h1>
+    <p class="lead">
+      I take a messy input — a supplier list, a CSV export, a stack of notes — and return
+      something you can check: each value carries the page it was read from, and the tools
+      below run entirely in your browser.
+    </p>
+  </header>
+
+  <h2>What I do</h2>
+  <div class="grid">
+    <div class="card"><strong>Data entry and cleanup</strong><span>Deduplicate, normalise and merge spreadsheets; one row per item, every field traceable.</span></div>
+    <div class="card"><strong>Research with sources</strong><span>Company and contact research where each line cites the page it came from.</span></div>
+    <div class="card"><strong>Small web tools</strong><span>Single-purpose browser tools like the ones below, delivered with tests.</span></div>
+  </div>
+
+    <h2>Data and spreadsheets</h2>
+    <div class="grid">
+      <a class="card" href="https://rambizsolutions.github.io/csv-dedupe-merge/"><strong>Csv dedupe merge</strong><span>Merge two CSVs and drop duplicate rows by the columns you choose.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/csv-column-mapper/"><strong>Csv column mapper</strong><span>Map a messy CSV onto a target column layout.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/csv-date-format-fixer/"><strong>Csv date format fixer</strong><span>Find and normalise inconsistent dates in a CSV.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/csv-json-schema-check/"><strong>Csv json schema check</strong><span>Validate a CSV against a JSON Schema before you import it.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/unit-price-normalizer/"><strong>Unit price normalizer</strong><span>Turn supplier quotes into one comparable price per unit.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/automation-script-scope-sheet/"><strong>Automation script scope sheet</strong><span>Write the exact scope of a repetitive data task.</span></a>
+    </div>
+    <h2>Developer tools</h2>
+    <div class="grid">
+      <a class="card" href="https://rambizsolutions.github.io/json-payload-size-budgeter/"><strong>Json payload size budgeter</strong><span>See what makes a JSON payload heavy, down to each key.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/api-payload-diff-checker/"><strong>Api payload diff checker</strong><span>Structural diff between two JSON payloads.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/webhook-signature-verifier/"><strong>Webhook signature verifier</strong><span>Debug webhook signature mismatches offline.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/cron-expression-explainer/"><strong>Cron expression explainer</strong><span>Explain a cron expression and list its next runs.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/cron-to-cloud-scheduler/"><strong>Cron to cloud scheduler</strong><span>Convert cron to AWS, GCP and Azure schedules.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/timezone-meeting-slot-finder/"><strong>Timezone meeting slot finder</strong><span>Find the working window that overlaps across timezones.</span></a>
+    </div>
+    <h2>Small business</h2>
+    <div class="grid">
+      <a class="card" href="https://rambizsolutions.github.io/invoice-maker/"><strong>Invoice maker</strong><span>Create a clean invoice in the browser, no account needed.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/quotekit/"><strong>Quotekit</strong><span>Build a quote for a small service job.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/invoice-late-fee-calculator/"><strong>Invoice late fee calculator</strong><span>Work out and defend a late fee.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/fixed-price-bid-risk/"><strong>Fixed price bid risk</strong><span>Check whether a fixed price leaves you any margin.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/color-palette-extractor/"><strong>Color palette extractor</strong><span>Pull the dominant colours out of an image.</span></a>
+    </div>
+
+  <div class="cta">
+    <p>Have a list, a spreadsheet or a repetitive task? Send me the file and what the finished result should look like.</p>
+    <a class="button" href="https://www.freelancer.com/u/carlosr615">Message me on Freelancer</a>
+    <a class="button secondary" href="mailto:testgpt555@proton.me">Email</a>
+  </div>
+
+  <footer>
+    All tools run locally in the browser — no upload, no account, no tracking.
+    Payments accepted by PayPal through the platform.
+  </footer>
+</main>
+</body>
+</html>
