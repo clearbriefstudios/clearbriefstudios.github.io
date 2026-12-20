@@ -211,7 +211,7 @@ def main() -> int:
         "featured verifier link must appear before prior tool links",
     )
 
-    # Required service, proof and tool copy.
+    # Required service copy and proof links. Required tool copy.
     for phrase in REQUIRED_PHRASES:
         check(phrase.lower() in visible_lower, f"missing content: {phrase}")
 
@@ -273,6 +273,29 @@ def main() -> int:
     check("flex-wrap: wrap" in style_text, "navigation must wrap with flex-wrap: wrap")
     check("@media" in style_text, "missing responsive media query")
     check("minmax(min(100%" in style_text, "grid must shrink safely on narrow screens")
+
+    # Header keeps .wrap horizontal padding and anchors clear the sticky header.
+    header_blocks = re.findall(r"\.header-inner\s*\{([^}]*)\}", style_text)
+    check(bool(header_blocks), "missing .header-inner CSS rule")
+    header_horizontal_safe = True
+    for block in header_blocks:
+        for shorthand in re.findall(r"(?:^|;)\s*padding\s*:\s*([^;]+)", block):
+            values = shorthand.split()
+            horizontal = values[1] if len(values) > 1 else values[0]
+            if horizontal in ("0", "0px"):
+                header_horizontal_safe = False
+    check(
+        header_horizontal_safe,
+        ".header-inner must not zero .wrap horizontal padding",
+    )
+    scroll_padding_values = [
+        float(value)
+        for value in re.findall(r"scroll-padding-top\s*:\s*(\d+(?:\.\d+)?)px", style_text)
+    ]
+    check(
+        bool(scroll_padding_values) and min(scroll_padding_values) >= 65,
+        "sticky header needs html scroll-padding-top of at least 65px",
+    )
 
     # House writing style on visible copy and README.
     check(not writing_style_issues(visible_text), "house style issue in visible copy: " + ", ".join(writing_style_issues(visible_text)))
