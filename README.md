@@ -1,10 +1,24 @@
 # ClearBrief
 
-Public site for ClearBrief Team: source-cited research tables, thematic reports and editorial services for busy teams.
+Public site for ClearBrief Team. ClearBrief delivers source-cited research and sourced editorial work, including tracked-changes proofreading with public samples.
 
-- Site: https://clearbriefstudios.github.io/
-- Services: https://ko-fi.com/clearbrief/commissions
-- Shop: https://ko-fi.com/clearbrief/shop
+- Site home: https://clearbriefstudios.github.io/
+- Featured tool: https://clearbriefstudios.github.io/proofreading-changelog-verifier/
+- Services and commissions: https://ko-fi.com/clearbrief/commissions
 - Contact: clearbrief.studios@proton.me
+- GitHub: https://github.com/clearbriefstudios
 
-The static tools linked from the site run locally in the browser.
+## Pages
+
+- Home page (`index.html`): service cards with prices and public samples, the featured Proofreading Change-Log Verifier, and the full tool directory.
+- Proofreading Change-Log Verifier: https://clearbriefstudios.github.io/proofreading-changelog-verifier/
+
+## Local checks
+
+Run the deterministic site check with:
+
+```bash
+python3 check_site.py
+```
+
+The static tools linked from the site run locally in the browser with no upload and no account.
