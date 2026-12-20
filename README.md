@@ -1,6 +1,6 @@
 # ClearBrief
 
-Public site for ClearBrief Team. ClearBrief delivers source-cited research and sourced editorial work, including tracked-changes proofreading with public samples.
+Public site for ClearBrief Studios. ClearBrief delivers source-cited research and sourced editorial work, including tracked-changes proofreading with public samples.
 
 - Site home: https://clearbriefstudios.github.io/
 - Featured tool: https://clearbriefstudios.github.io/docx-tracked-changes-auditor/

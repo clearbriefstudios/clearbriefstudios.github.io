@@ -53,7 +53,7 @@ REQUIRED_LINKS = [
 ] + PRIOR_TOOL_URLS
 
 REQUIRED_PHRASES = [
-    "ClearBrief Team",
+    "ClearBrief Studios",
     "Proofreading",
     "USD 9 per 1,000 words",
     "tracked changes",
