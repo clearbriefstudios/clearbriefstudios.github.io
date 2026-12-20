@@ -3,16 +3,23 @@
 Public site for ClearBrief Studios. ClearBrief delivers source-cited research and sourced editorial work, including tracked-changes proofreading with public samples.
 
 - Site home: https://clearbriefstudios.github.io/
-- Featured tool: https://clearbriefstudios.github.io/docx-tracked-changes-auditor/
-- Services and commissions: https://ko-fi.com/clearbrief/commissions
+- Services and public samples: https://clearbriefstudios.github.io/#services
 - Contact: clearbrief.studios@proton.me
 - GitHub: https://github.com/clearbriefstudios
 
 ## Pages
 
-- Home page (`index.html`): service cards with prices and public samples, the featured DOCX Tracked-Changes Delivery Auditor, the Proofreading Change-Log Verifier, and the full tool directory.
+- Home page (`index.html`): service cards with fixed prices, email order links and local public samples, plus the featured reviewed tools.
+- Proofreading sample (`samples/proofreading/`): before and after text with the full change-log table from the real sample fixture.
+- Sourced article sample (`samples/sourced-article/`): full article with the public fact-check log.
+- Research table sample (`samples/research-table/`): full source-cited table with checked date and source URLs.
+
+## Reviewed tools
+
 - DOCX Tracked-Changes Delivery Auditor: https://clearbriefstudios.github.io/docx-tracked-changes-auditor/
 - Proofreading Change-Log Verifier: https://clearbriefstudios.github.io/proofreading-changelog-verifier/
+
+The tools section on the home page is structured so the Research Table Evidence Auditor can be added as the next reviewed tool.
 
 ## Local checks
 

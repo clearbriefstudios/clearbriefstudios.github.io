@@ -149,6 +149,10 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
   .card { padding: 15px; }
   .featured-card { padding: 18px; }
 }
+@media (max-width: 360px) {
+  .wrap { padding: 0 12px; }
+  .price { border-radius: 10px; }
+}
 </style>
 </head>
 <body>
@@ -178,8 +182,8 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
         and a written change log.
       </p>
       <div class="actions">
-        <a class="button" href="https://ko-fi.com/clearbrief/commissions">Order on Ko-fi</a>
-        <a class="button secondary" href="mailto:clearbrief.studios@proton.me">Email ClearBrief</a>
+        <a class="button" href="mailto:clearbrief.studios@proton.me?subject=ClearBrief%20project%20order">Email to order</a>
+        <a class="button secondary" href="#services">View services and prices</a>
       </div>
       <ul class="hero-points">
         <li>Public source for every value</li>
@@ -192,7 +196,7 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
       <h2 id="services-title">Core services</h2>
       <p class="section-intro">
         Fixed scope and fixed price. Each service card lists the deliverables and turnaround.
-        A public sample shows the output before you order.
+        The linked samples are public proof hosted on this site, so the output format is visible before you order.
       </p>
       <div class="grid">
         <article class="card service-card">
@@ -211,8 +215,8 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
             <li>Delivery in 2 business days</li>
           </ul>
           <div class="card-links">
-            <a href="https://ko-fi.com/c/5207dfa244">Order proofreading on Ko-fi</a>
-            <a href="https://majestic-whippet-826.notion.site/ClearBrief-Sample-Tracked-Changes-Proofreading-with-Change-Log-43c4aa3ebb988033b6d8ce6036a7686e">Public proofreading sample</a>
+            <a href="mailto:clearbrief.studios@proton.me?subject=Proofreading%20order">Email to order</a>
+            <a href="samples/proofreading/">Public proofreading sample</a>
           </div>
         </article>
 
@@ -231,8 +235,8 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
             <li>Delivery in 3 business days</li>
           </ul>
           <div class="card-links">
-            <a href="https://ko-fi.com/c/aa3c4510ec">Order SEO article on Ko-fi</a>
-            <a href="https://majestic-whippet-826.notion.site/ClearBrief-Sample-Editorial-Budget-Guide-with-Fact-Check-Log-43c4aa3ebb9880d8b6ecd81e3589b603">Public SEO sample</a>
+            <a href="mailto:clearbrief.studios@proton.me?subject=Sourced%20SEO%20article%20order">Email to order</a>
+            <a href="samples/sourced-article/">Public sourced article sample</a>
           </div>
         </article>
 
@@ -251,8 +255,8 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
             <li>Delivery in 4 business days</li>
           </ul>
           <div class="card-links">
-            <a href="https://ko-fi.com/c/7966fef4a0">Order research table on Ko-fi</a>
-            <a href="https://majestic-whippet-826.notion.site/Source-Cited-Research-Table-43c4aa3ebb98804da15cd2ac8691b2b3">Public research sample</a>
+            <a href="mailto:clearbrief.studios@proton.me?subject=Research%20table%20order">Email to order</a>
+            <a href="samples/research-table/">Public research table sample</a>
           </div>
         </article>
 
@@ -269,8 +273,8 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
             <li>Scope and delivery date confirmed in writing</li>
           </ul>
           <div class="card-links">
-            <a href="https://ko-fi.com/clearbrief/commissions">Request a quote on Ko-fi</a>
-            <a href="mailto:clearbrief.studios@proton.me">Email ClearBrief</a>
+            <a href="mailto:clearbrief.studios@proton.me?subject=Research%20report%20quote">Email for a quote</a>
+            <a href="mailto:clearbrief.studios@proton.me">clearbrief.studios@proton.me</a>
           </div>
         </article>
       </div>
@@ -327,38 +331,12 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
       </p>
 
       <div class="tool-group">
-        <h3>Data and research tools</h3>
+        <h3>Reviewed ClearBrief tools</h3>
         <div class="grid">
-          <a class="card" href="https://clearbriefstudios.github.io/csv-dedupe-merge/"><strong>CSV dedupe and merge</strong><span>Merge two CSVs and drop duplicate rows by the columns you choose.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/csv-column-mapper/"><strong>CSV column mapper</strong><span>Map a messy CSV onto a target column layout.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/csv-date-format-fixer/"><strong>CSV date format fixer</strong><span>Find and normalise inconsistent dates in a CSV.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/csv-json-schema-check/"><strong>CSV JSON schema check</strong><span>Validate a CSV against a JSON Schema before you import it.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/unit-price-normalizer/"><strong>Unit price normalizer</strong><span>Turn supplier quotes into one comparable price per unit.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/automation-script-scope-sheet/"><strong>Automation script scope sheet</strong><span>Write the exact scope of a repetitive data task.</span></a>
+          <a class="card" href="https://clearbriefstudios.github.io/proofreading-changelog-verifier/"><strong>Proofreading Change-Log Verifier</strong><span>Verifies before and after text against the submitted change log, flags unmatched or unlogged edits, and exports an audit log.</span></a>
+          <a class="card" href="https://clearbriefstudios.github.io/docx-tracked-changes-auditor/"><strong>DOCX Tracked-Changes Delivery Auditor</strong><span>Audits Word tracked changes and comments against a change log and optional clean copy, then exports a CSV or Markdown audit log.</span></a>
         </div>
-      </div>
-
-      <div class="tool-group">
-        <h3>Developer tools</h3>
-        <div class="grid">
-          <a class="card" href="https://clearbriefstudios.github.io/json-payload-size-budgeter/"><strong>JSON payload size budgeter</strong><span>See what makes a JSON payload heavy, down to each key.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/api-payload-diff-checker/"><strong>API payload diff checker</strong><span>Structural diff between two JSON payloads.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/webhook-signature-verifier/"><strong>Webhook signature verifier</strong><span>Debug webhook signature mismatches offline.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/cron-expression-explainer/"><strong>Cron expression explainer</strong><span>Explain a cron expression and list its next runs.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/cron-to-cloud-scheduler/"><strong>Cron to cloud scheduler</strong><span>Convert cron to cloud scheduler expressions for AWS, GCP or Azure.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/timezone-meeting-slot-finder/"><strong>Timezone meeting slot finder</strong><span>Find the working window that overlaps across timezones.</span></a>
-        </div>
-      </div>
-
-      <div class="tool-group">
-        <h3>Small business tools</h3>
-        <div class="grid">
-          <a class="card" href="https://clearbriefstudios.github.io/invoice-maker/"><strong>Invoice maker</strong><span>Create a clean invoice in the browser, no account needed.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/quotekit/"><strong>QuoteKit</strong><span>Build a quote for a small service job.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/invoice-late-fee-calculator/"><strong>Invoice late fee calculator</strong><span>Work out and defend a late fee.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/fixed-price-bid-risk/"><strong>Fixed price bid risk</strong><span>Check whether a fixed price leaves you any margin.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/color-palette-extractor/"><strong>Color palette extractor</strong><span>Pull the dominant colours out of an image.</span></a>
-        </div>
+        <!-- Pending next reviewed tool: Research Table Evidence Auditor. Add its card to this grid when live. -->
       </div>
     </section>
 
@@ -369,8 +347,7 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
         writing before work starts.
       </p>
       <div class="actions">
-        <a class="button" href="https://ko-fi.com/clearbrief/commissions">Order on Ko-fi</a>
-        <a class="button secondary" href="mailto:clearbrief.studios@proton.me">Email ClearBrief</a>
+        <a class="button" href="mailto:clearbrief.studios@proton.me?subject=ClearBrief%20project%20order">Email to order</a>
         <a class="button secondary" href="https://github.com/clearbriefstudios">GitHub</a>
       </div>
     </section>
@@ -382,7 +359,6 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
     <p><strong>ClearBrief Studios</strong> provides source-cited research and sourced editorial work for teams that need checkable sources.</p>
     <p>
       <a href="mailto:clearbrief.studios@proton.me">clearbrief.studios@proton.me</a> |
-      <a href="https://ko-fi.com/clearbrief/commissions">Ko-fi commissions</a> |
       <a href="https://github.com/clearbriefstudios">GitHub</a>
     </p>
     <p>Tools run locally in the browser with no upload and no account.</p>
