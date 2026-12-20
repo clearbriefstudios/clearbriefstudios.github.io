@@ -3,14 +3,15 @@
 Public site for ClearBrief Team. ClearBrief delivers source-cited research and sourced editorial work, including tracked-changes proofreading with public samples.
 
 - Site home: https://clearbriefstudios.github.io/
-- Featured tool: https://clearbriefstudios.github.io/proofreading-changelog-verifier/
+- Featured tool: https://clearbriefstudios.github.io/docx-tracked-changes-auditor/
 - Services and commissions: https://ko-fi.com/clearbrief/commissions
 - Contact: clearbrief.studios@proton.me
 - GitHub: https://github.com/clearbriefstudios
 
 ## Pages
 
-- Home page (`index.html`): service cards with prices and public samples, the featured Proofreading Change-Log Verifier, and the full tool directory.
+- Home page (`index.html`): service cards with prices and public samples, the featured DOCX Tracked-Changes Delivery Auditor, the Proofreading Change-Log Verifier, and the full tool directory.
+- DOCX Tracked-Changes Delivery Auditor: https://clearbriefstudios.github.io/docx-tracked-changes-auditor/
 - Proofreading Change-Log Verifier: https://clearbriefstudios.github.io/proofreading-changelog-verifier/
 
 ## Local checks

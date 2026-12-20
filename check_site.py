@@ -48,6 +48,7 @@ REQUIRED_LINKS = [
     "https://majestic-whippet-826.notion.site/ClearBrief-Sample-Editorial-Budget-Guide-with-Fact-Check-Log-43c4aa3ebb9880d8b6ecd81e3589b603",
     "https://ko-fi.com/c/7966fef4a0",
     "https://majestic-whippet-826.notion.site/Source-Cited-Research-Table-43c4aa3ebb98804da15cd2ac8691b2b3",
+    "https://clearbriefstudios.github.io/docx-tracked-changes-auditor/",
     "https://clearbriefstudios.github.io/proofreading-changelog-verifier/",
 ] + PRIOR_TOOL_URLS
 
@@ -75,6 +76,12 @@ REQUIRED_PHRASES = [
     "4 business days",
     "Custom thematic research report",
     "scoped quote",
+    "DOCX Tracked-Changes Delivery Auditor",
+    "Audits Word tracked changes and comments",
+    "optional clean copy",
+    "Flags unlogged edits and clean-copy mismatches",
+    "CSV or Markdown audit log",
+    "30 automated tests",
     "Proofreading Change-Log Verifier",
     "Verifies the before and after text",
     "unmatched",
@@ -200,15 +207,38 @@ def main() -> int:
     for url in REQUIRED_LINKS:
         check(url in hrefs, f"missing link: {url}")
 
+    new_featured_url = "https://clearbriefstudios.github.io/docx-tracked-changes-auditor/"
     featured_url = "https://clearbriefstudios.github.io/proofreading-changelog-verifier/"
+    new_featured_index = hrefs.index(new_featured_url) if new_featured_url in hrefs else -1
     featured_index = hrefs.index(featured_url) if featured_url in hrefs else -1
     first_prior_index = min(
         (hrefs.index(url) for url in PRIOR_TOOL_URLS if url in hrefs),
         default=-1,
     )
     check(
+        new_featured_index != -1 and featured_index != -1,
+        "both featured tool links must be present",
+    )
+    check(
+        new_featured_index != -1 and featured_index != -1 and new_featured_index < featured_index,
+        "new DOCX auditor must appear before the Proofreading Change-Log Verifier",
+    )
+    check(
         featured_index != -1 and (first_prior_index == -1 or featured_index < first_prior_index),
         "featured verifier link must appear before prior tool links",
+    )
+    featured_card_hrefs = [
+        data.get("href", "")
+        for tag, data in parser.tags
+        if tag == "a" and "featured-card" in data.get("class", "").split()
+    ]
+    check(
+        len(featured_card_hrefs) >= 2 and featured_card_hrefs[0] == new_featured_url,
+        "new DOCX auditor card must be first featured portfolio card",
+    )
+    check(
+        len(featured_card_hrefs) >= 2 and featured_card_hrefs[1] == featured_url,
+        "Proofreading Change-Log Verifier card must be second featured portfolio card",
     )
 
     # Required service copy and proof links. Required tool copy.
@@ -304,6 +334,7 @@ def main() -> int:
     # README content.
     check("ClearBrief" in readme, "README must describe ClearBrief")
     check("https://clearbriefstudios.github.io/" in readme, "README must list the site home")
+    check(new_featured_url in readme, "README must list the new featured DOCX auditor page")
     check(featured_url in readme, "README must list the featured verifier page")
 
     if failures:

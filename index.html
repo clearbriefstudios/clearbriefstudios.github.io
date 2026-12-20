@@ -126,6 +126,8 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
   font-size: 14px; font-weight: 600;
 }
 
+.featured-list { display: grid; gap: 14px; }
+
 .tool-group { margin-top: 26px; }
 .tool-group h3 { font-size: 16px; margin: 0 0 12px; }
 
@@ -294,15 +296,27 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
 
     <section class="section" id="portfolio" aria-labelledby="portfolio-title">
       <h2 id="portfolio-title">Featured portfolio</h2>
-      <a class="card featured-card" href="https://clearbriefstudios.github.io/proofreading-changelog-verifier/">
-        <span class="eyebrow">Featured tool</span>
-        <strong>Proofreading Change-Log Verifier</strong>
-        <span>
-          Verifies the before and after text against the submitted change log. Detects unmatched
-          or unlogged edits and exports an audit log. Covered by 22 automated tests.
-        </span>
-        <span class="tool-link">Open Proofreading Change-Log Verifier</span>
-      </a>
+      <div class="featured-list">
+        <a class="card featured-card" href="https://clearbriefstudios.github.io/docx-tracked-changes-auditor/">
+          <span class="eyebrow">Featured tool</span>
+          <strong>DOCX Tracked-Changes Delivery Auditor</strong>
+          <span>
+            Audits Word tracked changes and comments against a change log and optional clean copy.
+            Flags unlogged edits and clean-copy mismatches, then exports a CSV or Markdown audit log.
+            Covered by 30 automated tests.
+          </span>
+          <span class="tool-link">Open DOCX Tracked-Changes Delivery Auditor</span>
+        </a>
+        <a class="card featured-card" href="https://clearbriefstudios.github.io/proofreading-changelog-verifier/">
+          <span class="eyebrow">Featured tool</span>
+          <strong>Proofreading Change-Log Verifier</strong>
+          <span>
+            Verifies the before and after text against the submitted change log. Detects unmatched
+            or unlogged edits and exports an audit log. Covered by 22 automated tests.
+          </span>
+          <span class="tool-link">Open Proofreading Change-Log Verifier</span>
+        </a>
+      </div>
     </section>
 
     <section class="section" id="tools" aria-labelledby="tools-title">
