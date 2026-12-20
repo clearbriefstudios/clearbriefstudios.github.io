@@ -1,5 +1,10 @@
-# rambizsolutions.github.io
+# ClearBrief
 
-Landing page for Rambiz Solutions: data research, spreadsheet cleanup and small
-browser tools. Every project in the tool list is a static site served from this
-account's GitHub Pages.
+Public site for ClearBrief Team: source-cited research tables, thematic reports and editorial services for busy teams.
+
+- Site: https://rambizsolutions.github.io/
+- Services: https://ko-fi.com/clearbrief/commissions
+- Shop: https://ko-fi.com/clearbrief/shop
+- Contact: clearbrief.studios@proton.me
+
+The static tools linked from the site run locally in the browser.
