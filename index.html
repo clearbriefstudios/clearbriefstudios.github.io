@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rambiz Solutions | spreadsheet cleanup and research</title>
-<meta name="description" content="Cleaned spreadsheets and research you can check. Every value carries the page it was read from.">
+<title>ClearBrief | Source-cited research and editorial services</title>
+<meta name="description" content="ClearBrief provides source-cited research tables, thematic reports and editorial work for busy teams. Every factual claim carries a public source.">
 <style>
 :root {
   --bg: #0f1115; --panel: #161a22; --line: #232a36;
@@ -16,8 +16,10 @@ body {
   font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 .wrap { max-width: 980px; margin: 0 auto; padding: 48px 22px 72px; }
+.brand { display: flex; align-items: center; gap: 20px; margin-bottom: 10px; }
+.brand img { width: 76px; height: 76px; border-radius: 12px; display: block; }
 header h1 { font-size: 34px; margin: 0 0 8px; letter-spacing: -0.02em; }
-header p.lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; max-width: 640px; }
+header p.lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; max-width: 680px; }
 .badge { display: inline-block; font-size: 12px; color: var(--accent); border: 1px solid var(--line);
          border-radius: 999px; padding: 4px 10px; margin-bottom: 18px; }
 h2 { font-size: 20px; margin: 40px 0 14px; }
@@ -35,82 +37,91 @@ a.button { display: inline-block; background: var(--accent); color: #0b0d12; fon
            text-decoration: none; padding: 10px 16px; border-radius: 8px; }
 a.button.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); margin-left: 8px; }
 footer { margin-top: 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px; }
+footer a { color: var(--muted); }
 </style>
 </head>
 <body>
 <main class="wrap">
   <header>
-    <div class="badge">Independent · remote</div>
-    <h1>Spreadsheets cleaned, research you can check</h1>
+    <div class="badge">ClearBrief · remote</div>
+    <div class="brand">
+      <img src="/clearbrief-logo.png" alt="ClearBrief logo" width="76" height="76">
+      <h1>ClearBrief</h1>
+    </div>
     <p class="lead">
-      Send a messy export and get one clean table back. Every value carries the page it was
-      read from, so you can check any line yourself. The tools below run entirely in your
-      browser.
+      ClearBrief Team provides source-cited research and editorial services for busy teams.
+      Every factual claim carries the page it was read from and the supporting line.
     </p>
   </header>
 
-  <h2>What I do</h2>
+  <h2>Services</h2>
   <div class="grid">
     <div class="card">
-      <strong>Spreadsheet cleanup</strong>
-      <span>A messy export becomes one clean table, with a source column so any line can be
-      checked.</span>
+      <strong>Source-cited research tables</strong>
+      <span>Up to 25 rows on one brief. Each value carries a public URL and the supporting line
+      copied from that page. A row without a verifiable source stays blank with a note.</span>
     </div>
     <div class="card">
-      <strong>Research with sources</strong>
-      <span>Each row carries the page it was read from and the line that supports it. Nothing
-      is written from memory.</span>
+      <strong>Thematic research reports</strong>
+      <span>Public-source reports assembled to an agreed brief, with a source URL and supporting
+      line for each factual claim.</span>
+    </div>
+    <div class="card">
+      <strong>Proofreading and editorial</strong>
+      <span>Business writing returned with tracked changes, a style sheet and a change log that
+      names each edit and its rule.</span>
     </div>
     <div class="card">
       <strong>Small web tools</strong>
-      <span>One-purpose browser tools like the ones below. Static, no server, and shipped
-      with the tests that prove the logic.</span>
+      <span>One-purpose static tools like those listed below. Each runs locally in the browser
+      and ships with checks that prove the logic.</span>
     </div>
   </div>
 
-  <h2>How it works</h2>
+  <h2>How ClearBrief works</h2>
   <div class="grid">
-    <div class="card"><strong>1 · Send the input</strong><span>The file or link you already have, and what the finished result should look like.</span></div>
-    <div class="card"><strong>2 · Get a sample</strong><span>A few finished rows first, so you can check the format and the sources before the full job.</span></div>
-    <div class="card"><strong>3 · Receive the deliverable</strong><span>A CSV or Sheets-ready table with your fields and the source for each value, plus a note on anything ambiguous.</span></div>
+    <div class="card"><strong>1 · Send the brief</strong><span>Share the topic, file or listing and the exact result you need.</span></div>
+    <div class="card"><strong>2 · Confirm scope</strong><span>We agree the rows, format, price and delivery date in writing before work starts.</span></div>
+    <div class="card"><strong>3 · Receive the deliverable</strong><span>The finished file includes sources, change logs or test output where relevant.</span></div>
   </div>
 
-    <h2>Data and spreadsheets</h2>
+    <h2>Data and research tools</h2>
     <div class="grid">
-      <a class="card" href="https://rambizsolutions.github.io/csv-dedupe-merge/"><strong>Csv dedupe merge</strong><span>Merge two CSVs and drop duplicate rows by the columns you choose.</span></a>
-      <a class="card" href="https://rambizsolutions.github.io/csv-column-mapper/"><strong>Csv column mapper</strong><span>Map a messy CSV onto a target column layout.</span></a>
-      <a class="card" href="https://rambizsolutions.github.io/csv-date-format-fixer/"><strong>Csv date format fixer</strong><span>Find and normalise inconsistent dates in a CSV.</span></a>
-      <a class="card" href="https://rambizsolutions.github.io/csv-json-schema-check/"><strong>Csv json schema check</strong><span>Validate a CSV against a JSON Schema before you import it.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/csv-dedupe-merge/"><strong>CSV dedupe and merge</strong><span>Merge two CSVs and drop duplicate rows by the columns you choose.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/csv-column-mapper/"><strong>CSV column mapper</strong><span>Map a messy CSV onto a target column layout.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/csv-date-format-fixer/"><strong>CSV date format fixer</strong><span>Find and normalise inconsistent dates in a CSV.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/csv-json-schema-check/"><strong>CSV JSON schema check</strong><span>Validate a CSV against a JSON Schema before you import it.</span></a>
       <a class="card" href="https://rambizsolutions.github.io/unit-price-normalizer/"><strong>Unit price normalizer</strong><span>Turn supplier quotes into one comparable price per unit.</span></a>
       <a class="card" href="https://rambizsolutions.github.io/automation-script-scope-sheet/"><strong>Automation script scope sheet</strong><span>Write the exact scope of a repetitive data task.</span></a>
     </div>
     <h2>Developer tools</h2>
     <div class="grid">
-      <a class="card" href="https://rambizsolutions.github.io/json-payload-size-budgeter/"><strong>Json payload size budgeter</strong><span>See what makes a JSON payload heavy, down to each key.</span></a>
-      <a class="card" href="https://rambizsolutions.github.io/api-payload-diff-checker/"><strong>Api payload diff checker</strong><span>Structural diff between two JSON payloads.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/json-payload-size-budgeter/"><strong>JSON payload size budgeter</strong><span>See what makes a JSON payload heavy, down to each key.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/api-payload-diff-checker/"><strong>API payload diff checker</strong><span>Structural diff between two JSON payloads.</span></a>
       <a class="card" href="https://rambizsolutions.github.io/webhook-signature-verifier/"><strong>Webhook signature verifier</strong><span>Debug webhook signature mismatches offline.</span></a>
       <a class="card" href="https://rambizsolutions.github.io/cron-expression-explainer/"><strong>Cron expression explainer</strong><span>Explain a cron expression and list its next runs.</span></a>
       <a class="card" href="https://rambizsolutions.github.io/cron-to-cloud-scheduler/"><strong>Cron to cloud scheduler</strong><span>Convert cron to AWS, GCP and Azure schedules.</span></a>
       <a class="card" href="https://rambizsolutions.github.io/timezone-meeting-slot-finder/"><strong>Timezone meeting slot finder</strong><span>Find the working window that overlaps across timezones.</span></a>
     </div>
-    <h2>Small business</h2>
+    <h2>Small business tools</h2>
     <div class="grid">
       <a class="card" href="https://rambizsolutions.github.io/invoice-maker/"><strong>Invoice maker</strong><span>Create a clean invoice in the browser, no account needed.</span></a>
-      <a class="card" href="https://rambizsolutions.github.io/quotekit/"><strong>Quotekit</strong><span>Build a quote for a small service job.</span></a>
+      <a class="card" href="https://rambizsolutions.github.io/quotekit/"><strong>QuoteKit</strong><span>Build a quote for a small service job.</span></a>
       <a class="card" href="https://rambizsolutions.github.io/invoice-late-fee-calculator/"><strong>Invoice late fee calculator</strong><span>Work out and defend a late fee.</span></a>
       <a class="card" href="https://rambizsolutions.github.io/fixed-price-bid-risk/"><strong>Fixed price bid risk</strong><span>Check whether a fixed price leaves you any margin.</span></a>
       <a class="card" href="https://rambizsolutions.github.io/color-palette-extractor/"><strong>Color palette extractor</strong><span>Pull the dominant colours out of an image.</span></a>
     </div>
 
   <div class="cta">
-    <p>Have a list, a spreadsheet or a repetitive task? Send me the file and what the finished result should look like.</p>
-    <a class="button" href="https://www.freelancer.com/u/carlosr615">Message me on Freelancer</a>
-    <a class="button secondary" href="mailto:testgpt555@proton.me">Email</a>
+    <p>Have a research brief, document or repetitive task? Send the scope and deadline. ClearBrief will confirm a fixed price and delivery date in writing.</p>
+    <a class="button" href="https://ko-fi.com/clearbrief/commissions">View services on Ko-fi</a>
+    <a class="button secondary" href="mailto:clearbrief.studios@proton.me">Email ClearBrief</a>
   </div>
 
   <footer>
-    All tools run locally in the browser. No upload and no account. Payments are accepted
-    by PayPal through the platform.
+    ClearBrief Team · <a href="mailto:clearbrief.studios@proton.me">clearbrief.studios@proton.me</a> ·
+    <a href="https://ko-fi.com/clearbrief/commissions">Ko-fi services</a> ·
+    <a href="https://github.com/rambizsolutions">GitHub</a>. Tools run locally in the browser with no upload and no account.
   </footer>
 </main>
 </body>
