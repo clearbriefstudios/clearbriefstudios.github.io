@@ -16,6 +16,7 @@ Public site for ClearBrief Studios. ClearBrief delivers source-cited research an
 
 ## Reviewed tools
 
+- Multilingual Editorial Parity Auditor: https://clearbriefstudios.github.io/multilingual-editorial-parity-auditor/
 - Source-Cited Scenario Model Auditor: https://clearbriefstudios.github.io/source-cited-scenario-model-auditor/
 - Research Table Evidence and Conflict Auditor: https://clearbriefstudios.github.io/research-table-evidence-auditor/
 - DOCX Tracked-Changes Delivery Auditor: https://clearbriefstudios.github.io/docx-tracked-changes-auditor/
