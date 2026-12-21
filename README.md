@@ -16,10 +16,9 @@ Public site for ClearBrief Studios. ClearBrief delivers source-cited research an
 
 ## Reviewed tools
 
+- Research Table Evidence and Conflict Auditor: https://clearbriefstudios.github.io/research-table-evidence-auditor/
 - DOCX Tracked-Changes Delivery Auditor: https://clearbriefstudios.github.io/docx-tracked-changes-auditor/
 - Proofreading Change-Log Verifier: https://clearbriefstudios.github.io/proofreading-changelog-verifier/
-
-The tools section on the home page is structured so the Research Table Evidence Auditor can be added as the next reviewed tool.
 
 ## Local checks
 

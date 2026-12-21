@@ -23,6 +23,7 @@ SAMPLES_CSS = ROOT / "samples" / "samples.css"
 LOGO = ROOT / "clearbrief-logo.png"
 
 REVIEWED_TOOL_URLS = [
+    "https://clearbriefstudios.github.io/research-table-evidence-auditor/",
     "https://clearbriefstudios.github.io/docx-tracked-changes-auditor/",
     "https://clearbriefstudios.github.io/proofreading-changelog-verifier/",
 ]
@@ -118,6 +119,22 @@ REQUIRED_PHRASES = [
     "4 business days",
     "Custom thematic research report",
     "scoped quote",
+    "Research Table Evidence and Conflict Auditor",
+    "Audits research table rows",
+    "source or supporting-quote claims",
+    "saved HTML or text snapshots",
+    "normalized quantities",
+    "currencies",
+    "units",
+    "full dates",
+    "duplicate rows",
+    "cross-source conflicts",
+    "missing or empty snapshots",
+    "input needed",
+    "verified audit CSV",
+    "exceptions CSV",
+    "Markdown audit",
+    "55 automated tests",
     "DOCX Tracked-Changes Delivery Auditor",
     "Audits Word tracked changes and comments",
     "optional clean copy",
@@ -462,6 +479,7 @@ def main() -> int:
 
     site_tool_slugs = {slug for slug in SITE_TOOL_HREF.findall(html)}
     allowed_tool_slugs = {
+        "research-table-evidence-auditor",
         "docx-tracked-changes-auditor",
         "proofreading-changelog-verifier",
     }
@@ -469,8 +487,11 @@ def main() -> int:
         site_tool_slugs <= allowed_tool_slugs,
         "home page promotes unlisted tools: " + ", ".join(sorted(site_tool_slugs - allowed_tool_slugs)),
     )
-    for required_slug in allowed_tool_slugs:
-        check(required_slug in site_tool_slugs, f"missing required tool slug: {required_slug}")
+    check(
+        site_tool_slugs == allowed_tool_slugs,
+        "home page must promote the three reviewed tools only: "
+        + ", ".join(sorted(allowed_tool_slugs - site_tool_slugs)),
+    )
 
     # No dead Ko-fi checkout or Notion sample links remain.
     check("ko-fi.com" not in html_lower, "dead Ko-fi purchase links must be removed from home page")
@@ -501,14 +522,19 @@ def main() -> int:
     for phrase in REQUIRED_PHRASES:
         check(phrase.lower() in visible_lower, f"missing content: {phrase}")
 
-    # Featured tool cards stay ordered with the DOCX auditor first.
+    # Featured tool cards stay ordered with the research table auditor first.
+    research_featured_url = "https://clearbriefstudios.github.io/research-table-evidence-auditor/"
     new_featured_url = "https://clearbriefstudios.github.io/docx-tracked-changes-auditor/"
     featured_url = "https://clearbriefstudios.github.io/proofreading-changelog-verifier/"
+    research_featured_index = hrefs.index(research_featured_url) if research_featured_url in hrefs else -1
     new_featured_index = hrefs.index(new_featured_url) if new_featured_url in hrefs else -1
     featured_index = hrefs.index(featured_url) if featured_url in hrefs else -1
     check(
-        new_featured_index != -1 and featured_index != -1 and new_featured_index < featured_index,
-        "new DOCX auditor must appear before the Proofreading Change-Log Verifier",
+        research_featured_index != -1
+        and new_featured_index != -1
+        and featured_index != -1
+        and research_featured_index < new_featured_index < featured_index,
+        "Research Table Evidence and Conflict Auditor must appear first, above DOCX auditor and Proofreading Change-Log Verifier",
     )
     featured_card_hrefs = [
         data.get("href", "")
@@ -516,12 +542,16 @@ def main() -> int:
         if tag == "a" and "featured-card" in data.get("class", "").split()
     ]
     check(
-        len(featured_card_hrefs) >= 2 and featured_card_hrefs[0] == new_featured_url,
-        "new DOCX auditor card must be first featured portfolio card",
+        len(featured_card_hrefs) == 3 and featured_card_hrefs[0] == research_featured_url,
+        "Research Table Evidence and Conflict Auditor card must be first featured portfolio card",
     )
     check(
-        len(featured_card_hrefs) >= 2 and featured_card_hrefs[1] == featured_url,
-        "Proofreading Change-Log Verifier card must be second featured portfolio card",
+        len(featured_card_hrefs) == 3 and featured_card_hrefs[1] == new_featured_url,
+        "new DOCX auditor card must be second featured portfolio card",
+    )
+    check(
+        len(featured_card_hrefs) == 3 and featured_card_hrefs[2] == featured_url,
+        "Proofreading Change-Log Verifier card must be third featured portfolio card",
     )
 
     # Local logo on home page and relative subpath safe assets.
@@ -613,6 +643,8 @@ def main() -> int:
     check(not writing_style_issues(readme), "house style issue in README: " + ", ".join(writing_style_issues(readme)))
     check("ClearBrief" in readme, "README must describe ClearBrief")
     check("https://clearbriefstudios.github.io/" in readme, "README must list the site home")
+    check(research_featured_url in readme, "README must list the research table evidence auditor page")
+    check("Research Table Evidence and Conflict Auditor" in readme, "README must name the research table evidence auditor")
     check(new_featured_url in readme, "README must list the new featured DOCX auditor page")
     check(featured_url in readme, "README must list the featured verifier page")
     for sample_link in SAMPLE_LINKS:
@@ -620,7 +652,6 @@ def main() -> int:
     for slug in REMOVED_TOOL_SLUGS:
         check(slug not in readme.lower(), f"README still lists unrelated utility: {slug}")
     check("ko-fi.com" not in readme.lower(), "README must not list dead Ko-fi checkout")
-    check("Research Table Evidence Auditor" in readme, "README should note the pending next reviewed tool")
 
     if failures:
         print(f"FAIL {len(failures)} of {checks} checks failed")
