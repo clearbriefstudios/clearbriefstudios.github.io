@@ -121,33 +121,25 @@ REQUIRED_PHRASES = [
     "Custom thematic research report",
     "scoped quote",
     "Research Table Evidence and Conflict Auditor",
-    "Audits research table rows",
-    "source or supporting-quote claims",
-    "saved HTML or text snapshots",
-    "normalized quantities",
-    "currencies",
-    "units",
-    "full dates",
-    "duplicate rows",
-    "cross-source conflicts",
-    "missing or empty snapshots",
-    "input needed",
+    "Checks a research table against saved source pages",
+    "Rows are compared with their source notes",
+    "values and dates",
+    "duplicate entries and conflicting claims",
+    "Missing source pages are flagged",
     "verified audit CSV",
-    "exceptions CSV",
-    "Markdown audit",
-    "55 automated tests",
+    "Markdown summary",
+    "exceptions listed separately",
     "DOCX Tracked-Changes Delivery Auditor",
-    "Audits Word tracked changes and comments",
-    "optional clean copy",
-    "Flags unlogged edits and clean-copy mismatches",
-    "CSV or Markdown audit log",
-    "30 automated tests",
-    "Proofreading Change-Log Verifier",
-    "Verifies the before and after text",
-    "unmatched",
-    "unlogged",
+    "Checks tracked Word edits and comments",
+    "change log and an optional clean copy",
+    "Flags edits missing from the log",
+    "mismatches in the clean copy",
     "exports an audit log",
-    "22 automated tests",
+    "Proofreading Change-Log Verifier",
+    "Checks before and after text",
+    "submitted change log",
+    "unmatched or unlogged edits",
+    "exports an audit record",
 ]
 
 SAMPLE_SPECS = {
@@ -267,6 +259,7 @@ NOT_JUST = re.compile(r"\bnot just\b[^.]{0,80}\but\b", re.IGNORECASE)
 FIRST_PERSON_SINGULAR = re.compile(
     r"\b(?:i|i'm|i've|i'd|i'll|my|mine|me|myself)\b", re.IGNORECASE
 )
+TEST_WORDING = re.compile(r"\b(?:automated\s+)?tests?\b", re.IGNORECASE)
 REMOTE_URL = re.compile(r"^(?:https?:)?//", re.IGNORECASE)
 REMOTE_CSS_URL = re.compile(r"url\(\s*['\"]?(?:https?:)?//", re.IGNORECASE)
 SITE_TOOL_HREF = re.compile(r"https://clearbriefstudios\.github\.io/([a-z0-9-]+)/")
@@ -408,6 +401,10 @@ def analyze_page(path: Path, label: str, check) -> tuple[str, SiteParser, str]:
             not re.search(pattern, visible_text, re.IGNORECASE),
             f"{label}: disallowed placeholder text matches: {pattern}",
         )
+    check(
+        not TEST_WORDING.search(visible_text),
+        f"{label}: visible copy must not mention tests or test counts",
+    )
 
     issues = writing_style_issues(visible_text)
     check(not issues, f"{label}: house style issue in visible copy: " + ", ".join(issues))

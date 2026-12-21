@@ -305,11 +305,10 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
           <span class="eyebrow">Featured tool</span>
           <strong>Research Table Evidence and Conflict Auditor</strong>
           <span>
-            Audits research table rows and source or supporting-quote claims against saved HTML or text snapshots.
-            Checks normalized quantities and currencies across units, verifies full dates, and flags duplicate rows
-            alongside cross-source conflicts. Missing or empty snapshots are flagged as input needed. Exports
-            include a verified audit CSV with a separate exceptions CSV. The run also produces a Markdown audit.
-            Covered by 55 automated tests.
+            Checks a research table against saved source pages. Rows are compared with their source notes
+            for values and dates, then checked for duplicate entries and conflicting claims. Missing source
+            pages are flagged. Exports include a verified audit CSV and a Markdown summary, with exceptions
+            listed separately.
           </span>
           <span class="tool-link">Open Research Table Evidence and Conflict Auditor</span>
         </a>
@@ -317,9 +316,8 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
           <span class="eyebrow">Featured tool</span>
           <strong>DOCX Tracked-Changes Delivery Auditor</strong>
           <span>
-            Audits Word tracked changes and comments against a change log and optional clean copy.
-            Flags unlogged edits and clean-copy mismatches, then exports a CSV or Markdown audit log.
-            Covered by 30 automated tests.
+            Checks tracked Word edits and comments against a change log and an optional clean copy.
+            Flags edits missing from the log and mismatches in the clean copy, then exports an audit log.
           </span>
           <span class="tool-link">Open DOCX Tracked-Changes Delivery Auditor</span>
         </a>
@@ -327,8 +325,8 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
           <span class="eyebrow">Featured tool</span>
           <strong>Proofreading Change-Log Verifier</strong>
           <span>
-            Verifies the before and after text against the submitted change log. Detects unmatched
-            or unlogged edits and exports an audit log. Covered by 22 automated tests.
+            Checks before and after text against a submitted change log. Flags unmatched or unlogged
+            edits and exports an audit record.
           </span>
           <span class="tool-link">Open Proofreading Change-Log Verifier</span>
         </a>
@@ -345,9 +343,9 @@ a.card span { display: block; color: var(--muted); font-size: 14px; }
       <div class="tool-group">
         <h3>Reviewed ClearBrief tools</h3>
         <div class="grid">
-          <a class="card" href="https://clearbriefstudios.github.io/research-table-evidence-auditor/"><strong>Research Table Evidence and Conflict Auditor</strong><span>Audits research table rows and source or supporting-quote claims against saved HTML or text snapshots, flags missing snapshots as input needed, and exports a verified audit CSV with exceptions CSV and Markdown audit output.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/proofreading-changelog-verifier/"><strong>Proofreading Change-Log Verifier</strong><span>Verifies before and after text against the submitted change log, flags unmatched or unlogged edits, and exports an audit log.</span></a>
-          <a class="card" href="https://clearbriefstudios.github.io/docx-tracked-changes-auditor/"><strong>DOCX Tracked-Changes Delivery Auditor</strong><span>Audits Word tracked changes and comments against a change log and optional clean copy, then exports a CSV or Markdown audit log.</span></a>
+          <a class="card" href="https://clearbriefstudios.github.io/research-table-evidence-auditor/"><strong>Research Table Evidence and Conflict Auditor</strong><span>Checks a research table against saved source pages. Rows are compared with their source notes for values and dates, then checked for duplicate entries and conflicting claims. Missing source pages are flagged. Exports include a verified audit CSV and a Markdown summary, with exceptions listed separately.</span></a>
+          <a class="card" href="https://clearbriefstudios.github.io/proofreading-changelog-verifier/"><strong>Proofreading Change-Log Verifier</strong><span>Checks before and after text against a submitted change log. Flags unmatched or unlogged edits and exports an audit record.</span></a>
+          <a class="card" href="https://clearbriefstudios.github.io/docx-tracked-changes-auditor/"><strong>DOCX Tracked-Changes Delivery Auditor</strong><span>Checks tracked Word edits and comments against a change log and an optional clean copy. Flags edits missing from the log and mismatches in the clean copy, then exports an audit log.</span></a>
         </div>
       </div>
     </section>
