@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent
 INDEX = ROOT / "index.html"
 README = ROOT / "README.md"
 SAMPLES_CSS = ROOT / "samples" / "samples.css"
+SAMPLE_INDEX = ROOT / "samples" / "index.html"
 LOGO = ROOT / "clearbrief-logo.png"
 
 REVIEWED_TOOL_URLS = [
@@ -583,6 +584,59 @@ def main() -> int:
     check_style_css(samples_css_text, "samples.css", check)
     check("overflow-x: auto" in samples_css_text, "samples.css: tables need a horizontal scroll wrapper")
     check("white-space: pre-wrap" in samples_css_text, "samples.css: sample document text must wrap")
+
+    # Proof sample index page at /samples/ with links to the local sample pages.
+    check(SAMPLE_INDEX.is_file(), "samples/index.html: proof sample index page is missing")
+    if SAMPLE_INDEX.is_file():
+        sample_index_html = SAMPLE_INDEX.read_text(encoding="utf-8")
+        check(bool(sample_index_html.strip()), "samples/index.html: proof sample index page is empty")
+        sample_index_html, sample_index_parser, sample_index_lower = analyze_page(
+            SAMPLE_INDEX, "samples/index.html", check
+        )
+        sample_index_viewport = any(
+            tag == "meta"
+            and data.get("name", "").lower() == "viewport"
+            and "width=device-width" in data.get("content", "")
+            for tag, data in sample_index_parser.tags
+        )
+        check(sample_index_viewport, "samples/index.html: missing responsive viewport meta")
+        check(
+            "../clearbrief-logo.png" in sample_index_parser.srcs,
+            "samples/index.html: missing local logo reference",
+        )
+        check(
+            "samples.css" in sample_index_parser.link_hrefs,
+            "samples/index.html: missing shared local CSS link",
+        )
+        for sample_link in ("proofreading/", "sourced-article/", "research-table/"):
+            check(
+                sample_link in sample_index_parser.hrefs,
+                f"samples/index.html: missing local sample link: {sample_link}",
+            )
+            check(
+                local_ref_ok(SAMPLE_INDEX.parent, sample_link),
+                f"samples/index.html: sample link target does not resolve: {sample_link}",
+            )
+        check("../" in sample_index_parser.hrefs, "samples/index.html: missing back link to site home")
+        check(
+            any(
+                href.startswith("mailto:clearbrief.studios@proton.me")
+                for href in sample_index_parser.hrefs
+            ),
+            "samples/index.html: missing contact mailto link",
+        )
+        check(
+            "published sample produced by clearbrief studios" in sample_index_lower,
+            "samples/index.html: missing published sample note",
+        )
+        check(
+            "not a client result" in sample_index_lower or "none is a client result" in sample_index_lower,
+            "samples/index.html: missing honest client result disclaimer",
+        )
+        check(
+            not any(slug in sample_index_html.lower() for slug in REMOVED_TOOL_SLUGS),
+            "samples/index.html: unrelated utility link found on sample index page",
+        )
 
     for rel_path, spec in SAMPLE_SPECS.items():
         path = ROOT / rel_path
