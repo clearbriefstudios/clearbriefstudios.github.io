@@ -24,6 +24,7 @@ SAMPLE_INDEX = ROOT / "samples" / "index.html"
 LOGO = ROOT / "clearbrief-logo.png"
 
 REVIEWED_TOOL_URLS = [
+    "https://clearbriefstudios.github.io/source-cited-scenario-model-auditor/",
     "https://clearbriefstudios.github.io/research-table-evidence-auditor/",
     "https://clearbriefstudios.github.io/docx-tracked-changes-auditor/",
     "https://clearbriefstudios.github.io/proofreading-changelog-verifier/",
@@ -120,6 +121,12 @@ REQUIRED_PHRASES = [
     "4 business days",
     "Custom thematic research report",
     "scoped quote",
+    "Source-Cited Scenario Model Auditor",
+    "Checks source-cited scenario models from CSV",
+    "Supported formulas are evaluated in dependency order",
+    "unit checks and scenario overrides",
+    "Input quotes are verified against saved snapshots",
+    "calculated CSV results and a Markdown audit",
     "Research Table Evidence and Conflict Auditor",
     "Checks a research table against saved source pages",
     "Rows are compared with their source notes",
@@ -477,6 +484,7 @@ def main() -> int:
 
     site_tool_slugs = {slug for slug in SITE_TOOL_HREF.findall(html)}
     allowed_tool_slugs = {
+        "source-cited-scenario-model-auditor",
         "research-table-evidence-auditor",
         "docx-tracked-changes-auditor",
         "proofreading-changelog-verifier",
@@ -487,7 +495,7 @@ def main() -> int:
     )
     check(
         site_tool_slugs == allowed_tool_slugs,
-        "home page must promote the three reviewed tools only: "
+        "home page must promote the four reviewed tools only: "
         + ", ".join(sorted(allowed_tool_slugs - site_tool_slugs)),
     )
 
@@ -520,19 +528,22 @@ def main() -> int:
     for phrase in REQUIRED_PHRASES:
         check(phrase.lower() in visible_lower, f"missing content: {phrase}")
 
-    # Featured tool cards stay ordered with the research table auditor first.
+    # Featured tool cards stay ordered with the scenario model auditor first.
+    scenario_featured_url = "https://clearbriefstudios.github.io/source-cited-scenario-model-auditor/"
     research_featured_url = "https://clearbriefstudios.github.io/research-table-evidence-auditor/"
     new_featured_url = "https://clearbriefstudios.github.io/docx-tracked-changes-auditor/"
     featured_url = "https://clearbriefstudios.github.io/proofreading-changelog-verifier/"
+    scenario_featured_index = hrefs.index(scenario_featured_url) if scenario_featured_url in hrefs else -1
     research_featured_index = hrefs.index(research_featured_url) if research_featured_url in hrefs else -1
     new_featured_index = hrefs.index(new_featured_url) if new_featured_url in hrefs else -1
     featured_index = hrefs.index(featured_url) if featured_url in hrefs else -1
     check(
-        research_featured_index != -1
+        scenario_featured_index != -1
+        and research_featured_index != -1
         and new_featured_index != -1
         and featured_index != -1
-        and research_featured_index < new_featured_index < featured_index,
-        "Research Table Evidence and Conflict Auditor must appear first, above DOCX auditor and Proofreading Change-Log Verifier",
+        and scenario_featured_index < research_featured_index < new_featured_index < featured_index,
+        "Source-Cited Scenario Model Auditor must appear first, above the research table, DOCX and Proofreading tools",
     )
     featured_card_hrefs = [
         data.get("href", "")
@@ -540,16 +551,20 @@ def main() -> int:
         if tag == "a" and "featured-card" in data.get("class", "").split()
     ]
     check(
-        len(featured_card_hrefs) == 3 and featured_card_hrefs[0] == research_featured_url,
-        "Research Table Evidence and Conflict Auditor card must be first featured portfolio card",
+        len(featured_card_hrefs) == 4 and featured_card_hrefs[0] == scenario_featured_url,
+        "Source-Cited Scenario Model Auditor card must be first featured portfolio card",
     )
     check(
-        len(featured_card_hrefs) == 3 and featured_card_hrefs[1] == new_featured_url,
-        "new DOCX auditor card must be second featured portfolio card",
+        len(featured_card_hrefs) == 4 and featured_card_hrefs[1] == research_featured_url,
+        "Research Table Evidence and Conflict Auditor card must be second featured portfolio card",
     )
     check(
-        len(featured_card_hrefs) == 3 and featured_card_hrefs[2] == featured_url,
-        "Proofreading Change-Log Verifier card must be third featured portfolio card",
+        len(featured_card_hrefs) == 4 and featured_card_hrefs[2] == new_featured_url,
+        "new DOCX auditor card must be third featured portfolio card",
+    )
+    check(
+        len(featured_card_hrefs) == 4 and featured_card_hrefs[3] == featured_url,
+        "Proofreading Change-Log Verifier card must be fourth featured portfolio card",
     )
 
     # Local logo on home page and relative subpath safe assets.
@@ -694,6 +709,8 @@ def main() -> int:
     check(not writing_style_issues(readme), "house style issue in README: " + ", ".join(writing_style_issues(readme)))
     check("ClearBrief" in readme, "README must describe ClearBrief")
     check("https://clearbriefstudios.github.io/" in readme, "README must list the site home")
+    check(scenario_featured_url in readme, "README must list the source-cited scenario model auditor page")
+    check("Source-Cited Scenario Model Auditor" in readme, "README must name the scenario model auditor")
     check(research_featured_url in readme, "README must list the research table evidence auditor page")
     check("Research Table Evidence and Conflict Auditor" in readme, "README must name the research table evidence auditor")
     check(new_featured_url in readme, "README must list the new featured DOCX auditor page")

@@ -16,6 +16,7 @@ Public site for ClearBrief Studios. ClearBrief delivers source-cited research an
 
 ## Reviewed tools
 
+- Source-Cited Scenario Model Auditor: https://clearbriefstudios.github.io/source-cited-scenario-model-auditor/
 - Research Table Evidence and Conflict Auditor: https://clearbriefstudios.github.io/research-table-evidence-auditor/
 - DOCX Tracked-Changes Delivery Auditor: https://clearbriefstudios.github.io/docx-tracked-changes-auditor/
 - Proofreading Change-Log Verifier: https://clearbriefstudios.github.io/proofreading-changelog-verifier/
