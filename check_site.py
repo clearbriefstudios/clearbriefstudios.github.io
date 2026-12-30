@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Deterministic local checks for the ClearBrief site.
 
-Verifies service cards with fixed prices and email order links, local branded
-sample pages built from real proof content, the two reviewed live tool links,
-removal of unrelated old utility links, local asset references, absence of
-remote scripts or assets, absence of placeholder copy and first-person singular
-copy, working local links and anchors, responsive CSS down to 360px, and house
-writing style on visible copy and README text.
+Verifies service cards with fixed prices, email order links and Ko-fi commission
+order links, local branded sample pages built from real proof content, the two
+reviewed live tool links, removal of unrelated old utility links, local asset
+references, absence of remote scripts or assets, absence of placeholder copy and
+first-person singular copy, working local links and anchors, responsive CSS down
+to 360px, and house writing style on visible copy and README text.
 """
 
 from __future__ import annotations
@@ -67,6 +67,8 @@ ORDER_MAILTO_LINKS = [
     "mailto:clearbrief.studios@proton.me?subject=Research%20table%20order",
 ]
 
+KOFI_COMMISSIONS_URL = "https://ko-fi.com/clearbrief/commissions"
+
 SERVICE_CARDS = [
     (
         "Proofreading",
@@ -91,6 +93,7 @@ SERVICE_CARDS = [
 REQUIRED_LINKS = [
     "mailto:clearbrief.studios@proton.me",
     "https://github.com/clearbriefstudios",
+    KOFI_COMMISSIONS_URL,
 ] + REVIEWED_TOOL_URLS + SAMPLE_LINKS + ORDER_MAILTO_LINKS
 
 REQUIRED_PHRASES = [
@@ -128,8 +131,10 @@ REQUIRED_PHRASES = [
     "heading structure and links",
     "Citation markers are checked too",
     "Dates and numbers are normalized across English and Spanish",
-    "Currencies and units are normalized too",
-    "Glossary terms and allowed variants are checked too",
+    "Currencies and units are normalized for comparison",
+    "Glossary terms and allowed variants are checked against the source",
+    "Order on Ko-fi",
+    "Fixed-price commissions can be requested and paid on Ko-fi",
     "segment CSV and a Markdown parity report",
     "separate exceptions CSV lists issues",
     "Source-Cited Scenario Model Auditor",
@@ -511,10 +516,36 @@ def main() -> int:
         + ", ".join(sorted(allowed_tool_slugs - site_tool_slugs)),
     )
 
-    # No dead Ko-fi checkout or Notion sample links remain.
-    check("ko-fi.com" not in html_lower, "dead Ko-fi purchase links must be removed from home page")
+    # Ko-fi commission order links stay on the live commissions page, not generic roots.
+    check(
+        KOFI_COMMISSIONS_URL in hrefs,
+        "home page must link to the Ko-fi commissions page",
+    )
+    kofi_hrefs = [href for href in hrefs if "ko-fi.com" in href.lower()]
+    check(
+        bool(kofi_hrefs) and all(href == KOFI_COMMISSIONS_URL for href in kofi_hrefs),
+        "Ko-fi links must use the commissions page URL, not generic profile links",
+    )
     check("notion.site" not in html_lower, "unbranded Notion sample links must be removed from home page")
     check("checkout" not in visible_lower, "home page must not claim checkout works")
+    contact_match = re.search(
+        r'<section[^>]*id="contact".*?</section>', html, re.DOTALL
+    )
+    check(bool(contact_match), "home page must include the contact section")
+    if contact_match:
+        contact_html = contact_match.group(0)
+        check(
+            f'href="{KOFI_COMMISSIONS_URL}"' in contact_html,
+            "contact section must include the Ko-fi commissions link",
+        )
+        check(
+            "Order on Ko-fi" in contact_html,
+            "contact section must label the Ko-fi order link",
+        )
+        check(
+            "Fixed-price commissions can be requested and paid on Ko-fi" in contact_html,
+            "contact section must explain that commissions can be requested and paid on Ko-fi",
+        )
 
     # Service cards: fixed prices, email order links and local branded proof samples.
     service_cards = re.findall(
@@ -528,6 +559,11 @@ def main() -> int:
             card = matches[0]
             check(mailto in card, f"service card missing email order link: {name}")
             check("Email to order" in card, f"service card must label email order CTA: {name}")
+            check(
+                f'href="{KOFI_COMMISSIONS_URL}"' in card,
+                f"service card missing Ko-fi order link: {name}",
+            )
+            check("Order on Ko-fi" in card, f"service card must label Ko-fi order CTA: {name}")
             check(f'href="{sample}"' in card, f"service card missing local public sample link: {name}")
     custom_cards = [card for card in service_cards if "Custom thematic research report" in card]
     check(len(custom_cards) == 1, "custom thematic research report card must be present")
@@ -744,7 +780,11 @@ def main() -> int:
         check(sample_link in readme, f"README must list sample page: {sample_link}")
     for slug in REMOVED_TOOL_SLUGS:
         check(slug not in readme.lower(), f"README still lists unrelated utility: {slug}")
-    check("ko-fi.com" not in readme.lower(), "README must not list dead Ko-fi checkout")
+    check(
+        KOFI_COMMISSIONS_URL in readme,
+        "README must list the Ko-fi commissions page",
+    )
+    check("ko-fi.com" in readme.lower(), "README must document the Ko-fi commission order link")
 
     if failures:
         print(f"FAIL {len(failures)} of {checks} checks failed")

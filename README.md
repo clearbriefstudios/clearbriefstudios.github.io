@@ -5,11 +5,12 @@ Public site for ClearBrief Studios. ClearBrief delivers source-cited research an
 - Site home: https://clearbriefstudios.github.io/
 - Services and public samples: https://clearbriefstudios.github.io/#services
 - Contact: clearbrief.studios@proton.me
+- Ko-fi commissions: https://ko-fi.com/clearbrief/commissions
 - GitHub: https://github.com/clearbriefstudios
 
 ## Pages
 
-- Home page (`index.html`): service cards with fixed prices, email order links and local public samples, plus the featured reviewed tools.
+- Home page (`index.html`): service cards with fixed prices, email order links, Ko-fi commission order links and local public samples, plus the featured reviewed tools.
 - Proofreading sample (`samples/proofreading/`): before and after text with the full change-log table from the real sample fixture.
 - Sourced article sample (`samples/sourced-article/`): full article with the public fact-check log.
 - Research table sample (`samples/research-table/`): full source-cited table with checked date and source URLs.
