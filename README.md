@@ -10,7 +10,7 @@ Public site for ClearBrief Studios. ClearBrief delivers source-cited research an
 
 ## Pages
 
-- Home page (`index.html`): service cards with fixed prices, email order links, Ko-fi commission order links and local public samples, plus the featured reviewed tools.
+- Home page (`index.html`): service cards with fixed prices, a white-label section for editorial and translation agencies with mailto and Ko-fi links, email order links, Ko-fi commission order links and local public samples, plus the featured reviewed tools.
 - Proofreading sample (`samples/proofreading/`): before and after text with the full change-log table from the real sample fixture.
 - Sourced article sample (`samples/sourced-article/`): full article with the public fact-check log.
 - Research table sample (`samples/research-table/`): full source-cited table with checked date and source URLs.

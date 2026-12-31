@@ -11,6 +11,7 @@ to 360px, and house writing style on visible copy and README text.
 
 from __future__ import annotations
 
+import html as html_lib
 import re
 import sys
 from html.parser import HTMLParser
@@ -95,6 +96,25 @@ REQUIRED_LINKS = [
     "https://github.com/clearbriefstudios",
     KOFI_COMMISSIONS_URL,
 ] + REVIEWED_TOOL_URLS + SAMPLE_LINKS + ORDER_MAILTO_LINKS
+
+AGENCY_HEADING = "For editorial and translation agencies"
+
+AGENCY_PARAGRAPHS = [
+    (
+        "ClearBrief Studios provides confidential white-label overflow for agency teams. "
+        "Work is delivered under your brand with fixed unit pricing and clear turnaround."
+    ),
+    (
+        "Tracked-changes proofreading is USD 9 per 1,000 words in 2 business days. "
+        "Source-cited research tables are USD 15 for up to 25 rows. "
+        "Sourced articles are USD 15 for 800 words."
+    ),
+    (
+        "Send a short brief and one sample file for a paid trial batch: "
+        "clearbrief.studios@proton.me. You can also order a USD 15 done-for-you audit directly "
+        "on Ko-fi: https://ko-fi.com/clearbrief/commissions"
+    ),
+]
 
 REQUIRED_PHRASES = [
     "ClearBrief Studios",
@@ -545,6 +565,44 @@ def main() -> int:
         check(
             "Fixed-price commissions can be requested and paid on Ko-fi" in contact_html,
             "contact section must explain that commissions can be requested and paid on Ko-fi",
+        )
+
+    # White-label agency section: exact copy, mailto link and visible Ko-fi URL.
+    agency_match = re.search(
+        r'<section[^>]*id="agencies".*?</section>', html, re.DOTALL
+    )
+    check(bool(agency_match), "home page must include the agency white-label section")
+    if agency_match:
+        agency_html = agency_match.group(0)
+        agency_text = html_lib.unescape(
+            re.sub(r"<[^>]+>", "", agency_html)
+        )
+        agency_text = " ".join(agency_text.split())
+        check(
+            AGENCY_HEADING in agency_text,
+            f"agency section must include heading: {AGENCY_HEADING}",
+        )
+        for index, paragraph in enumerate(AGENCY_PARAGRAPHS, start=1):
+            check(
+                paragraph in agency_text,
+                f"agency section must include exact paragraph {index}",
+            )
+        check(
+            'href="mailto:clearbrief.studios@proton.me"' in agency_html,
+            "agency section must link the email as mailto",
+        )
+        check(
+            f'href="{KOFI_COMMISSIONS_URL}"' in agency_html,
+            "agency section must link the Ko-fi commissions URL",
+        )
+        check(
+            KOFI_COMMISSIONS_URL in agency_text,
+            "agency section must show the Ko-fi URL as visible link text",
+        )
+        check(
+            "mailto:clearbrief.studios@proton.me" in agency_html
+            and ">clearbrief.studios@proton.me</a>" in agency_html,
+            "agency section must show the email as visible link text",
         )
 
     # Service cards: fixed prices, email order links and local branded proof samples.
